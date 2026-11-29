@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/javascripts/lang-toggle.js" defer></script>
+<script src="/assets/javascripts/darkmode.js" defer></script>
+<script src="/assets/js/extra.js" defer></script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Federer Serve Research: The Pro Drop &amp; the Upward Swing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efeadf;
+        --ink: #1c2420;
+        --ink-soft: #45514a;
+        --line: #d8d2c2;
+        --court: #1e5c40;
+        --court-deep: #14402c;
+        --gold: #a97c1f;
+        --gold-soft: #f0e3c2;
+        --warn-bg: #f7ecd4;
+        --warn-line: #c9a44a;
+        --blue: #24506e;
+        --chip-bg: #e7ecdf;
+        --shadow: 0 1px 3px rgba(28,36,32,.10), 0 8px 24px rgba(28,36,32,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121714;
+          --surface: #1a201c;
+          --surface-2: #232a25;
+          --ink: #ece9df;
+          --ink-soft: #b3bcb2;
+          --line: #3a423a;
+          --court: #4fae7f;
+          --court-deep: #8fd0ae;
+          --gold: #d9ab4e;
+          --gold-soft: #3a3220;
+          --warn-bg: #2e2817;
+          --warn-line: #8a7335;
+          --blue: #7fb3d5;
+          --chip-bg: #26332a;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      :root[data-theme="dark"] {  --bg: #121714; --surface: #1a201c; --surface-2: #232a25; --ink: #ece9df; --ink-soft: #b3bcb2; --line: #3a423a; --court: #4fae7f; --court-deep: #8fd0ae; --gold: #d9ab4e; --gold-soft: #3a3220; --warn-bg: #2e2817; --warn-line: #8a7335; --blue: #7fb3d5; --chip-bg: #26332a; --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);  }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.62;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 72px; }
+      h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; line-height: 1.15; margin: 0; }
+      h2 { font-size: clamp(1.55rem, 3.4vw, 2.05rem); font-weight: 700; margin-bottom: 10px; }
+      h3 { font-size: 1.18rem; font-weight: 600; }
+      p { margin: 0 0 12px; }
+      a { color: var(--court); text-underline-offset: 3px; }
+      @media (prefers-color-scheme: dark) { a { color: var(--court); } }
+      section { margin-top: 56px; }
+      .sec-intro { color: var(--ink-soft); max-width: 68ch; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 44px 0 8px; }
+      .hero .kicker {
+        font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--court); margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; max-width: 16ch; }
+      .hero .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 64ch; margin-top: 16px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        background: var(--chip-bg); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 13px; font-size: .85rem; font-weight: 600;
+      }
+      .chip b { color: var(--court-deep); }
+      @media (prefers-color-scheme: dark) { .chip b { color: var(--court); } }
+      .honesty {
+        margin-top: 22px; border: 1px solid var(--warn-line); background: var(--warn-bg);
+        border-radius: 10px; padding: 14px 18px; font-size: .95rem; max-width: 76ch;
+      }
+      .honesty b { display: block; margin-bottom: 4px; }
+
+      /* ---------- Video ---------- */
+      .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+      @media (max-width: 720px) { .video-grid { grid-template-columns: 1fr; } }
+      figure.vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      figure.vid video { width: 100%; display: block; aspect-ratio: 9/16; max-height: 560px; background: #000; object-fit: contain; }
+      figure.vid figcaption { padding: 12px 16px 14px; }
+      figure.vid figcaption b { display: block; font-size: .98rem; }
+      figure.vid figcaption span { color: var(--ink-soft); font-size: .88rem; }
+      .dl { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; font-weight: 600; font-size: .9rem; }
+      .contact { margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .contact img { width: 100%; display: block; }
+      .contact figcaption { padding: 12px 16px 14px; font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .contact figcaption b { color: var(--ink); }
+
+      /* ---------- Takeaways ---------- */
+      .takeaways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 720px) { .takeaways { grid-template-columns: 1fr; } }
+      .take {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 16px 18px; box-shadow: var(--shadow);
+      }
+      .take .n { font-family: "IBM Plex Mono", monospace; font-size: .8rem; color: var(--gold); font-weight: 500; }
+      .take h3 { margin: 4px 0 6px; }
+      .take p { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+
+      /* ---------- Phase tabs ---------- */
+      .phase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+      .phase-tabs button {
+        font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+        min-height: 40px; padding: 8px 15px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      }
+      .phase-tabs button[aria-selected="true"] { background: var(--court); border-color: var(--court); color: #10160f; }
+      @media (prefers-color-scheme: dark) { .phase-tabs button[aria-selected="true"] { color: #0e1512; } }
+      .phase-panel {
+        margin-top: 14px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+      }
+      .phase-panel h3 { font-size: 1.3rem; margin-bottom: 8px; }
+      .phase-panel ul { margin: 8px 0 12px; padding-left: 20px; }
+      .phase-panel li { margin-bottom: 6px; }
+      .src { font-size: .85rem; color: var(--ink-soft); }
+      .verdict {
+        display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold);
+        border: 1px solid var(--warn-line); margin-bottom: 10px;
+      }
+
+      /* ---------- Tables & stats ---------- */
+      .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); margin-top: 14px; }
+      table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+      th, td { padding: 11px 14px; text-align: left; vertical-align: top; }
+      th { background: var(--surface-2); font-weight: 700; border-bottom: 2px solid var(--line); white-space: nowrap; }
+      td { border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: none; }
+      td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+      @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .stat .big { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--court-deep); line-height: 1.05; }
+      @media (prefers-color-scheme: dark) { .stat .big { color: var(--court); } }
+      .stat .lab { font-weight: 700; font-size: .92rem; margin-top: 4px; }
+      .stat .note { font-size: .84rem; color: var(--ink-soft); margin-top: 4px; }
+      .frame-note {
+        border: 1px solid var(--line); border-left: 5px solid var(--court);
+        background: var(--surface); border-radius: 8px; padding: 14px 18px; margin-top: 16px; font-size: .95rem;
+      }
+      .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow); margin-top: 16px; }
+      .chart-card h3 { margin-bottom: 4px; }
+      .chart-card .cap { font-size: .87rem; color: var(--ink-soft); margin-bottom: 14px; }
+      .chart-card svg { width: 100%; height: auto; display: block; }
+
+      /* ---------- Drills ---------- */
+      .drill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+      @media (max-width: 720px) { .drill-grid { grid-template-columns: 1fr; } }
+      .drill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); }
+      .drill h3 { margin-bottom: 6px; }
+      .drill p, .drill li { font-size: .95rem; color: var(--ink-soft); }
+      .drill ul { margin: 6px 0 0; padding-left: 20px; }
+      .dont { border: 1px solid var(--warn-line); background: var(--warn-bg); border-radius: 12px; padding: 18px 20px; margin-top: 16px; }
+      .dont h3 { margin-bottom: 8px; }
+      .dont ul { margin: 0; padding-left: 20px; }
+      .dont li { margin-bottom: 5px; font-size: .95rem; }
+
+      .plain-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 14px; }
+      .plain-list ul { margin: 0; padding-left: 20px; }
+      .plain-list li { margin-bottom: 8px; font-size: .95rem; }
+      .plain-list li:last-child { margin-bottom: 0; }
+
+      .sources { font-size: .92rem; }
+      .sources li { margin-bottom: 10px; }
+      .sources .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--gold); }
+      .research-footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 18px; font-size: .87rem; color: var(--ink-soft); }
+      /* ---------- Tables stack on phones (no sideways scroll) ---------- */
+      @media (max-width: 640px) {
+        .tbl-wrap { overflow-x: visible; }
+        .tbl-wrap table, .tbl-wrap thead, .tbl-wrap tbody, .tbl-wrap tr, .tbl-wrap th, .tbl-wrap td { display: block; width: auto; }
+        .tbl-wrap thead { position: absolute; left: -9999px; top: -9999px; }
+        .tbl-wrap tr { padding: 10px 14px 12px; border-bottom: 1px solid var(--line); }
+        .tbl-wrap tr:last-child { border-bottom: none; }
+        .tbl-wrap td { border-bottom: none; padding: 3px 0; white-space: normal; }
+        .tbl-wrap td.num { text-align: left; }
+        .tbl-wrap td[data-label]::before {
+          content: attr(data-label); display: block; font-size: .72rem; font-weight: 700;
+          text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin-bottom: 1px;
+        }
+      }
+
+      button, a { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <link rel="icon" href="/assets/images/favicon.png">
+  
+<meta name="description" content="Federer serve research based on John Yandell's high-speed analysis: the pro drop, roughly 90 degrees of external rotation, an elbow straight about 1/100 s before contact, and the upward swing in the last tenth of a second."/>
+<meta name="author" content="Henry Pham"/>
+<link rel="canonical" href="/fundamentals/strokes/serve/federer-serve-research/index.html"/>
+<link rel="alternate" href="./" hreflang="en"/>
+<link rel="alternate" href="/vi/fundamentals/strokes/serve/federer-serve-research/index.html" hreflang="vi"/>
+<link rel="alternate" href="./" hreflang="x-default"/>
+
+<style>.breadcrumb,.breadcrumb a{color:#54656f}.tu-footer,.tu-footer p,.tu-footer .meta{color:#54656f}@media (prefers-color-scheme: dark){.breadcrumb,.breadcrumb a{color:#a7b7c2}.tu-footer,.tu-footer p,.tu-footer .meta{color:#a7b7c2}}@media (prefers-color-scheme: light){h1{color:#14201a}}</style>
+</head>
+<body data-md-color-scheme="default">
+<!-- FLATTENED-TOP-NAV-START -->
+<header class="mm-top"><a class="mm-brand" href="/">Tennis Unified</a><nav class="mm-nav" aria-label="Sections"><div class="mm-dropdown"><button class="mm-dropbtn" type="button" aria-haspopup="true" aria-expanded="false">Main <span class="mm-caret">&#9662;</span></button><div class="mm-dropmenu">
+        <a href="/">Home</a>
+        <a href="/fundamentals/" class="active">Fundamentals</a>
+        <a href="/doubles/">Doubles</a>
+        <a href="/stroke-analysis/">Stroke Analysis</a>
+        <a href="/coach-video-library/">Coach Library</a>
+        <a href="/coach-video-library/">Video Library</a>
+        <a href="/tennis-technical-reference/">Technical Reference</a>
+        <a href="/tnkb/">Knowledgebase</a>
+        <a href="/tennis-evolution/">Tennis Evolution</a>
+        <a href="/blog/">Blog</a>
+        <a href="/book/">Master Book</a>
+        <a href="/books/">Books Catalog</a>
+        <a href="/books/court_diagrams.html">Court Diagrams</a>
+        <a href="/en/articles/">200 Articles</a>
+        <a href="/Tenniskb-5 Pillars/">5 Pillars</a>
+        <a href="/Tenniskb-10 Pillars/">10 Pillars</a>
+      </div></div></nav><div class="mm-right"><a class="tu-nav-lang mm-langbtn" href="vi/fundamentals/strokes/serve/federer-serve-research/index.html" data-lang-href="vi/fundamentals/strokes/serve/federer-serve-research/index.html" title="Switch language" aria-label="Switch language">VI</a><button class="tu-nav-darkmode mm-darkbtn" type="button" aria-pressed="false" title="Dark Mode" aria-label="Dark Mode">Dark Mode</button></div></header>
+<!-- FLATTENED-TOP-NAV-END -->
+
+<nav class="tu-breadcrumb" aria-label="Breadcrumb">
+  <ol class="tu-breadcrumb__list">
+    <li class="tu-breadcrumb__item"><a class="tu-breadcrumb__link" href="/">Home</a></li>
+    <li class="tu-breadcrumb__sep">&#8250;</li>
+    <li class="tu-breadcrumb__item"><a class="tu-breadcrumb__link" href="/fundamentals/">Fundamentals</a></li>
+    <li class="tu-breadcrumb__sep">&#8250;</li>
+    <li class="tu-breadcrumb__item"><a class="tu-breadcrumb__link" href="/fundamentals/strokes/">Strokes</a></li>
+    <li class="tu-breadcrumb__sep">&#8250;</li>
+    <li class="tu-breadcrumb__item"><a class="tu-breadcrumb__link" href="/fundamentals/strokes/serve/">Serve</a></li>
+    <li class="tu-breadcrumb__sep">&#8250;</li>
+    <li class="tu-breadcrumb__item tu-breadcrumb__current" aria-current="page">Federer Serve Research</li>
+  </ol>
+</nav>
+
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="kicker">Deep Research · Serve Only</div>
+        <h1>Federer&rsquo;s Serve, Won Before the Swing Up</h1>
+        <p class="lede">What John Yandell&rsquo;s high-speed analysis of Roger Federer&rsquo;s upward swing establishes about the pro drop, external rotation, and the last tenth of a second to contact &mdash; paired with an ATP Tour service-game reel from Shanghai 2014. The mechanics below come from the library&rsquo;s canon article; the reel shows the preparation and rhythm around them.</p>
+        <div class="hero-meta">
+          <span class="chip">Pro drop alignment: <b>90&deg;</b> torso / racket face</span>
+          <span class="chip">External rotation: <b>~90&deg;</b></span>
+          <span class="chip">Elbow straight: <b>~1/100 s</b> before contact</span>
+          <span class="chip">Upward swing: <b>~1/10 s</b>, racket speed &times;3</span>
+        </div>
+        <div class="honesty">
+          <b>Read this first</b>
+          Every angle and timing on this page comes from one canon source: John Yandell&rsquo;s frame-by-frame study of Federer&rsquo;s serve at 500 frames per second, in the Tennis Unified Library. The Shanghai reel below is ordinary broadcast footage &mdash; it documents Federer&rsquo;s routine, stance, and tempo, but it cannot measure the pro drop or contact. Where the canon article is silent (stance detail, toss, leg drive, grip), this page says so instead of filling the gap.
+        </div>
+      </header>
+
+      <section id="video">
+        <h2>The source reel</h2>
+        <p class="sec-intro">A 9-second crop from the official ATP Tour Facebook reel &mdash; &ldquo;Federer&rsquo;s 47-second service game vs Djokovic&rdquo;, Shanghai Rolex Masters 2014. The crop opens on the preparation close-up (ball-bounce routine, stance) and cuts to the broadcast wide angle for the serve and the point. Real match footage; no AI-generated material.</p>
+        <div class="video-grid">
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="assets/serve_reel.mp4"></video>
+            <figcaption>
+              <b>Original reel &mdash; 9.0 s</b>
+              <span>540&times;960, 30 fps. Preparation close-up into the serve and the point, scorebug at 30&ndash;0 in Federer&rsquo;s service game.</span><br />
+              <a class="dl" href="assets/serve_reel.mp4" download>Download original (MP4)</a>
+            </figcaption>
+          </figure>
+          <figure class="vid">
+            <video controls playsinline preload="metadata" src="assets/serve_slowmotion_0.5x.mp4"></video>
+            <figcaption>
+              <b>Slow motion &mdash; 0.5&times;</b>
+              <span>18.0 s. Best view of the routine and the toss rhythm; the swing itself stays distant in the wide shot.</span><br />
+              <a class="dl" href="assets/serve_slowmotion_0.5x.mp4" download>Download slow motion (MP4)</a>
+            </figcaption>
+          </figure>
+        </div>
+        <figure class="contact">
+          <img src="assets/contact_sheet.jpg" alt="Contact sheet of the reel: Federer in a red shirt bouncing the ball and setting his stance in close-up, then the serve and rally from the broadcast wide angle at Shanghai 2014" loading="lazy" />
+          <figcaption><b>Contact sheet &mdash; frames across the 9-second crop.</b> The close-up frames show the routine and stance; the serve motion itself is shot from the wide broadcast angle, so pro-drop alignment and the exact contact point cannot be read reliably from these frames. Source: <a href="https://www.facebook.com/reel/1804231480718682/">ATP Tour reel</a> (official page). Mechanics: <a href="https://tenniskb.github.io/stroke-analysis/advanced-tennis/john-yandell-roger-federer-serve-the-upward-swing/">John Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo;</a>, Tennis Unified Library.</figcaption>
+        </figure>
+      </section>
+
+      <section id="takeaways">
+        <h2>Executive takeaways</h2>
+        <div class="takeaways">
+          <div class="take">
+            <div class="n">01</div>
+            <h3>The pro drop is an alignment, not a depth contest</h3>
+            <p>The checkpoint is a 90&deg; angle between the torso and the racket face, with the racket edge aligned along the right side of the torso and the upper arm roughly parallel to the line across the shoulders. Drop depth varies with shoulder flexibility; the alignment is the constant.</p>
+          </div>
+          <div class="take">
+            <div class="n">02</div>
+            <h3>External rotation loads the arm as one unit</h3>
+            <p>Federer rotates the upper arm backward about 90&deg; in the shoulder joint to reach the pro drop, racket and hitting arm turning together. That backward rotation sets up the forward internal rotation that Yandell &mdash; following Brian Gordon &mdash; calls the main driver of racket-head speed.</p>
+          </div>
+          <div class="take">
+            <div class="n">03</div>
+            <h3>Straight elbow, neutral wrist, no snap</h3>
+            <p>The elbow reaches full extension about 5 frames at 500 fps before contact &mdash; roughly 1/100 of a second. At contact the wrist is neutral: neither laid back nor broken forward. There is no &ldquo;wave bye bye&rdquo; wrist break through the hit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="phases">
+        <h2>Phase by phase</h2>
+        <p class="sec-intro">Seven phases, from stance to landing. Phases 3&ndash;7 follow the canon article&rsquo;s high-speed analysis of Federer. Phases 1&ndash;2 are observed from the Shanghai reel only &mdash; the canon article begins at the pro drop and does not detail stance or toss, so nothing beyond the frames is claimed there.</p>
+        <div class="phase-tabs" role="tablist" aria-label="Serve phases">
+          <button role="tab" id="tab-stance" aria-controls="panel-stance" aria-selected="true">1 · Stance &amp; routine</button>
+          <button role="tab" id="tab-toss" aria-controls="panel-toss" aria-selected="false">2 · Toss</button>
+          <button role="tab" id="tab-drop" aria-controls="panel-drop" aria-selected="false">3 · Pro drop</button>
+          <button role="tab" id="tab-load" aria-controls="panel-load" aria-selected="false">4 · External rotation load</button>
+          <button role="tab" id="tab-swing" aria-controls="panel-swing" aria-selected="false">5 · Upward swing</button>
+          <button role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false">6 · Contact</button>
+          <button role="tab" id="tab-finish" aria-controls="panel-finish" aria-selected="false">7 · Follow-through &amp; landing</button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-stance" aria-labelledby="tab-stance">
+          <span class="verdict">Observed from the reel</span>
+          <h3>Stance &amp; routine &mdash; calm, repeatable, unhurried</h3>
+          <ul>
+            <li>The close-up frames show a short, consistent routine: ball bounces with the racket hand low, weight settled, eyes down at the bounce, then a still set position before the toss. Nothing in the routine is rushed &mdash; the full reel is a 47-second service game, and the tempo between points is part of the picture.</li>
+            <li>Federer&rsquo;s windup to the drop is, in Yandell&rsquo;s classification, a more classical pendulum motion &mdash; between the classic windup of Philippoussis/McEnroe and Roddick&rsquo;s extreme abbreviation, with Federer and Sampras &ldquo;somewhere in between.&rdquo;</li>
+            <li>The canon article gives no stance measurements (foot angle, stance width, weight distribution). None are claimed here.</li>
+          </ul>
+          <p class="src">Sources: ATP Tour reel frames (routine and stance, observed only); Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo; (windup classification).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-toss" aria-labelledby="tab-toss" hidden>
+          <span class="verdict">Observed from the reel; not in canon article</span>
+          <h3>Toss &mdash; visible rhythm, unmeasured placement</h3>
+          <ul>
+            <li>The toss happens inside the wide shot, so its height and placement cannot be measured from this footage. What is readable is the rhythm: the toss follows the same bounce-and-set pattern each time, with no visible re-toss or hesitation in the crop.</li>
+            <li>The canon article does not analyse the toss &mdash; its analysis starts at the pro drop. Toss height in centimetres, toss arm mechanics, and first- vs second-serve toss differences are therefore not stated on this page.</li>
+          </ul>
+          <p class="src">Sources: ATP Tour reel frames (rhythm only). The canon article is silent on the toss; see Could not verify.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-drop" aria-labelledby="tab-drop" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Pro drop &mdash; the launch position</h3>
+          <ul>
+            <li><strong>Alignment:</strong> a 90&deg; angle between the torso and the racket face, with the edge of the racket aligned along the right edge of the torso. The line of the upper arm is roughly parallel to a line across the shoulders; in Federer the elbow tip is slightly raised, &ldquo;but just slightly.&rdquo;</li>
+            <li><strong>Elbow and wrist:</strong> the elbow bend at the drop is about 90&deg; or a little less, set at the power position and maintained. The wrist is laid back toward 90&deg; (extension) and angled slightly downward (radial deviation), which deepens the drop.</li>
+            <li><strong>Not the low point:</strong> the pro drop is not the lowest point of the backswing. That low point comes earlier, with the racket shaft angled across the back at about 30&deg;; from there the racket tip moves up and to the player&rsquo;s right into the pro drop. Moving diagonally from the low point straight to contact is, in Yandell&rsquo;s view, a mistake.</li>
+            <li><strong>Speed at the drop:</strong> the racket is already travelling around 30 mph when it reaches the drop &mdash; then roughly triples its speed in the next tenth of a second.</li>
+            <li>Federer&rsquo;s drop is less extreme than Roddick&rsquo;s or Sampras&rsquo;s, which Yandell links to his more classical windup. Depth varies by shoulder flexibility; the alignment is consistent across elite servers.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo; (500 fps footage, live pro match play).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-load" aria-labelledby="tab-load" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>External rotation load &mdash; winding the arm as one unit</h3>
+          <ul>
+            <li>To reach the pro drop with the upper arm aligned to the shoulders, Federer rotates the upper arm backward in the shoulder joint by about 90&deg; &mdash; external rotation. The racket and the entire hitting-arm structure rotate together as a unit.</li>
+            <li>The backward rotation does not stop at the drop: it continues for about half the duration of the upward swing, roughly 1/20 of a second after the drop, even while the racket is already moving up toward contact.</li>
+            <li>Players with less shoulder flexibility end up with higher elbow positions at the drop &mdash; acceptable, in Yandell&rsquo;s account, because the shoulder cannot be forced past its structural range. The degree of natural external rotation is a critical component of racket-head speed.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo;, following Brian Gordon&rsquo;s biomechanical framework.</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-swing" aria-labelledby="tab-swing" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Upward swing &mdash; five factors in a tenth of a second</h3>
+          <ul>
+            <li>The whole upward swing takes about 1/10 of a second, in which racket-head speed basically triples. Five interrelated movements combine to produce it: shoulder abduction (raising the upper arm from the shoulder), elbow extension, internal shoulder rotation, ulnar deviation (the wrist flexing side-to-side, left to right), and wrist flexion.</li>
+            <li><strong>Order:</strong> shoulder abduction starts the upward swing; elbow extension and ulnar deviation begin at about the same time; internal rotation and wrist flexion are the last to initiate, starting together as the racket face approaches contact.</li>
+            <li><strong>Main driver:</strong> internal rotation &mdash; the forward rotation of the upper arm &mdash; is the major driving force, rotating the whole hitting arm and racket as a single unit. The amount of rotation in that upper segment is what, per Gordon, separates good servers from great ones.</li>
+            <li><strong>Pronation, precisely:</strong> in the strict biomechanical sense (independent forearm rotation), there is little or none &mdash; upper arm, forearm, hand, and racket rotate together. The coaching use of &ldquo;pronation&rdquo; for the whole arm rotation is a different usage of the same word.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo; (five-factor framework after Brian Gordon).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis</span>
+          <h3>Contact &mdash; straight elbow, neutral wrist</h3>
+          <ul>
+            <li><strong>Elbow:</strong> full extension is reached about 5 frames before contact at 500 fps &mdash; roughly 1/100 of a second before the strings meet the ball, not at contact itself.</li>
+            <li><strong>Wrist:</strong> neutral at contact &mdash; between radial and ulnar deviation, neither laid back nor broken forward. The forward flexion from the laid-back drop position ends at neutral; there is no significant forward break through contact, and no &ldquo;wave bye bye&rdquo; motion.</li>
+            <li><strong>Contact point:</strong> just at the front edge of the body, racket tip beveled slightly to the left, ball inside (to the left of) the hand. At maximum internal rotation the arm is angled about 30&deg; to the baseline.</li>
+            <li>Differences in racket-face angle between placements (down the T vs wide) appear only about 10 frames &mdash; 1/50 of a second &mdash; before contact, far too fast for the naked eye.</li>
+          </ul>
+          <p class="src">Source: Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo; (frame counts at 500 fps).</p>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" id="panel-finish" aria-labelledby="tab-finish" hidden>
+          <span class="verdict">Canon: Yandell high-speed analysis; landing observed only</span>
+          <h3>Follow-through &amp; landing &mdash; rotation continues</h3>
+          <ul>
+            <li>After contact the hitting-arm rotation continues: the racket head turns over counter-clockwise until the face is roughly perpendicular to the court &mdash; about 180&deg; of turnover from the drop. Ulnar deviation also continues into the early follow-through.</li>
+            <li>The forward break of the wrist sometimes seen well out into the follow-through is a by-product after the hit, not a driver of it &mdash; and at times it does not occur at all.</li>
+            <li>The canon article does not analyse the landing (foot placement, balance recovery, first step). The reel shows Federer landing and recovering into the rally from the wide angle; no landing mechanics are claimed from it.</li>
+          </ul>
+          <p class="src">Sources: Yandell, &ldquo;Roger Federer: The Upward Swing&rdquo; (follow-through); ATP Tour reel frames (landing, observed only).</p>
+        </div>
+      </section>
+
+      <section id="drills">
+        <h2>Club-player translation &mdash; 3.0 to 5.0 NTRP</h2>
+        <p class="sec-intro">The canon article names checkpoints, not drills. The three practices below are built directly from those checkpoints &mdash; shadow work first, no ball &mdash; so the positions can be felt at slow speed before they are asked for at full speed. Treat them as coaching translations of the analysis, not as tested interventions.</p>
+        <div class="drill-grid">
+          <div class="drill">
+            <h3>1 · Shadow pro-drop check</h3>
+            <p>Without a ball, swing slowly to the drop and freeze. Check three things: racket edge along the right side of the torso, ~90&deg; between torso and racket face, upper arm roughly parallel to the shoulder line with the elbow bent ~90&deg;.</p>
+            <ul>
+              <li>5 slow reps with a freeze, then 5 continuous shadow swings.</li>
+              <li>Cue: &ldquo;edge to torso, elbow 90, then swing up as one unit.&rdquo;</li>
+              <li>Do not force depth &mdash; if the elbow sits higher, that is your shoulder&rsquo;s range; keep the alignment.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>2 · One-unit rotation shadows</h3>
+            <p>From the frozen drop, rotate the whole arm-and-racket unit upward as if turning a key overhead, letting the elbow straighten late. The wrist stays quiet &mdash; no forward flick at the top.</p>
+            <ul>
+              <li>10 shadow swings at 50% speed, checking the racket face finishes turned over, roughly perpendicular to the court.</li>
+              <li>If the wrist breaks forward at the top, slow down &mdash; the rotation, not the flick, should turn the racket over.</li>
+            </ul>
+          </div>
+          <div class="drill">
+            <h3>3 · Neutral-wrist contact stop</h3>
+            <p>Shadow-swing and stop at imagined contact, just in front of the body. Check: arm straight, wrist neutral (not laid back, not broken forward), racket tip slightly left of the hand.</p>
+            <ul>
+              <li>5 stops, then 5 full shadow swings through the same point.</li>
+              <li>Then serve at 60&ndash;70% effort aiming for the same contact picture; speed comes from the rotation, not from snapping at the ball.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <h2>Frame-reading limits</h2>
+        <div class="plain-list">
+          <ul>
+            <li>The source reel is a 9-second crop of a 55-second edited service game. It contains <strong>one</strong> serve in the crop; no frame-verified swing measurements were taken from it, and none should be inferred from it.</li>
+            <li>The serve motion itself is filmed from the wide broadcast angle: pro-drop alignment, elbow angle, and the exact contact point <strong>cannot be read reliably</strong> at that distance. Everything about those positions on this page comes from the canon high-speed analysis, not from these frames.</li>
+            <li>The preparation close-up is readable &mdash; routine, stance, tempo &mdash; and that is the full extent of what the footage itself establishes. The scorebug (Djokovic 3, Federer 4, 30&ndash;0) and the burned-in timestamp are broadcaster overlays.</li>
+            <li>Slow motion here is a uniform 0.5&times; stretch of 30 fps footage. It aids viewing but adds no temporal resolution: events the canon article places 1/100 of a second apart cannot be resolved, confirmed, or refuted from this reel.</li>
+            <li>The canon footage behind the mechanics was shot at 500 fps with shutter speeds up to 1/5000 of a second in live professional match play &mdash; a different instrument from this broadcast clip, and the reason the two are kept separate throughout.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="unverified">
+        <h2>Could not verify</h2>
+        <p class="sec-intro">Stated plainly, so nothing on this page borrows authority it does not have:</p>
+        <div class="plain-list">
+          <ul>
+            <li>Any serve <strong>speed, spin, or placement data</strong> for the Shanghai 2014 service game in the reel &mdash; the clip carries no radar or tracking overlay, and none was sourced.</li>
+            <li>Whether the serve in the crop is a <strong>first or second serve</strong> &mdash; the scorebug shows the game score (30&ndash;0) but not the serve number.</li>
+            <li>Federer&rsquo;s <strong>toss height or placement</strong> in centimetres, toss-arm mechanics, and first- vs second-serve toss differences &mdash; the canon article does not cover the toss, and the wide angle cannot measure it.</li>
+            <li><strong>Stance measurements</strong> (foot angle, stance width, weight distribution) and <strong>leg-drive</strong> specifics &mdash; not in the canon article; the reel shows the routine only.</li>
+            <li>Federer&rsquo;s serve <strong>grip bevels</strong> &mdash; the canon article does not state them, and they cannot be read from broadcast frames.</li>
+            <li>Any <strong>contact height</strong> in centimetres or racket-head speed in match play for Federer &mdash; the canon article reports positions, angles, and timing fractions, not those quantities.</li>
+            <li>Whether independent <strong>pronation</strong> (strict biomechanical sense) or supination contributes at the very start of internal rotation on any given serve &mdash; the canon article itself leaves this open (&ldquo;or not&rdquo;).</li>
+            <li>Drill <strong>efficacy</strong> &mdash; the practices above are checkpoint translations; no controlled study of them was sourced.</li>
+          </ul>
+        </div>
+      </section>
+
+<!-- TP-NAV-START -->
+<hr />
+<p style="text-align:center; margin:2rem 0; font-size:0.95rem;">
+<span style="color:#999;">&larr; Previous</span> &nbsp;|&nbsp; <a href="../">Serve Home</a> &nbsp;|&nbsp; <span style="color:#999;">Next &rarr;</span>
+</p>
+<!-- TP-NAV-END -->
+
+      <footer class="research-footer">
+        Research compiled 2026-11-29. Mechanics and timings are from John Yandell&rsquo;s high-speed analysis of Federer&rsquo;s upward swing in the Tennis Unified Library (canon); the Shanghai 2014 reel documents routine and tempo only. Federer-specific positions are labelled as such; general elite observations from the same article are labelled general.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.phase-tabs [role="tab"]'));
+        function select(tab) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+          });
+        }
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(tab); });
+          tab.addEventListener('keydown', function (e) {
+            var j = null;
+            if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+            if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+            if (j !== null) { e.preventDefault(); select(tabs[j]); tabs[j].focus(); }
+          });
+        });
+      })();
+    </script>
+  
+  <div class="wrap">
+    <nav class="post-nav" aria-label="Research navigation">
+      <a href="../">← Serve Home</a>
+      <a href="/fundamentals/strokes/">Strokes Home</a>
+    </nav>
+  </div>
+<footer class="tu-footer">
+<div style="font-size: 0.85rem; color: var(--accent-dark);">This website was built for the Vietnamese tennis community by Henry Pham</div>
+</footer>
+<script>
+(function(){
+  var d=document.querySelector('.mm-dropdown'), b=d&&d.querySelector('.mm-dropbtn');
+  if(!d||!b) return;
+  function setOpen(open){
+    d.classList.toggle('open',open);
+    b.setAttribute('aria-expanded',open?'true':'false');
+  }
+  b.addEventListener('click',function(e){ e.stopPropagation(); setOpen(!d.classList.contains('open')); });
+  document.addEventListener('click',function(e){ if(!d.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
+})();
+</script>
+</body>
+</html>
